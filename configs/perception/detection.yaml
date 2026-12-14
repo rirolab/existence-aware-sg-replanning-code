@@ -1,0 +1,6 @@
+# GroundingDINO가 2D 후보 box를 통과시키는 공통 정책입니다.
+# 객체 등록 여부는 여기서 정하지 않고 object_registry 단계에서 결정합니다.
+grounding_dino:
+  box_threshold: 0.45
+  text_threshold: 0.25
+  nms_iou: 0.50

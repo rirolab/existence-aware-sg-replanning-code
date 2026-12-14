@@ -1,0 +1,6 @@
+{
+  "python": "3.11.15",
+  "environment": "masa",
+  "interpreter": "runtime/envs/masa/bin/python",
+  "note": "Installed-version snapshot; native CUDA/ROS and vendor extension build steps remain platform dependent."
+}

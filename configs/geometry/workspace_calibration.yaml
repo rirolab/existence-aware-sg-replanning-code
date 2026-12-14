@@ -1,0 +1,23 @@
+# 시작 구간의 고정 작업공간 보정. READY 전에는 객체 후보·복셀을 만들지 않는다.
+workspace_calibration:
+  enabled: true
+  detector_box_threshold: 0.20     # 초기 구조물 보정 전용 DINO 하한; 일반 검출은 detection.yaml 사용
+  warmup_frames: 3                 # countertop 평면에 사용하는 유효 관측 수
+  sink_min_frames: 2               # sink가 보이면 이 수만큼 합쳐 고정
+  countertop_label: countertop     # GroundingDINO·MobileSAM의 초기 보정 prompt
+  sink_label: silver sink
+  min_countertop_points: 300
+  min_sink_points: 200
+  max_points_per_frame: 5000
+  plane_ransac_iterations: 300     # 기존 시스템과 같은 dominant-plane RANSAC 횟수
+  plane_inlier_threshold_m: 0.015  # OAK depth 현장 노이즈를 허용하는 countertop 평면 오차(1.5cm)
+  plane_min_inlier_ratio: 0.25     # 전체 countertop mask 중 실제 평면이어야 하는 최소 비율
+  plane_max_tilt_deg: 30.0         # world +Z와 30도 넘게 기운 벽·물체 평면은 거부
+  xy_percentiles: [1.0, 99.0]
+  structure_aabb_percentiles: [1.0, 99.0]  # DBSCAN 뒤 축별 꼬리 제거; sink/countertop은 0~100 유지
+  countertop_xy_margin_m: 0.0     # 관측 평면 bounds 그대로 사용
+  # scene JSON의 고정 structure는 DBSCAN 후 robust AABB만 countertop XY와 교차
+  structure_dbscan_eps_m: 0.05       # 5cm 이내 포인트를 같은 밀도 이웃으로 연결
+  structure_dbscan_min_samples: 4    # core point가 되기 위한 최소 이웃 수
+  sink_z_percentile: 2.0
+  countertop_min_z_m: -0.01        # countertop 구조물의 저장 범위: -1cm ~ 0cm

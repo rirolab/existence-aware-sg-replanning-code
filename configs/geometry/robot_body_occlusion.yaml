@@ -1,0 +1,12 @@
+# 기존 EVA robot-frozen 정책과 같은 전체 URDF mask 비교 설정.
+robot_body_occlusion:
+  enabled: true
+  mesh_cache: ffw_right_arm_surface_points_fast.npz
+  link_prefixes: [arm_r_link, gripper_r_]
+  splat_radius_px: 2                # 이전 URDF surface rasterization 반경
+  depth_tolerance_m: 0.04           # 이전 URDF depth gate 허용 오차
+  missing_support_radius_px: 6      # 전체 robot silhouette의 무깊이 지지 반경
+  close_radius_px: 3                # 전체 silhouette의 7×7 closing 반경
+  effective_margin_m: 0.005         # 이전 robot-frozen overlap용 5 mm metric margin
+  max_tf_age_ms: 100.0              # RGB stamp 이전 TF만 선택
+  mask_overlap_hold_ratio: 0.03     # 연속 foreground 확률 진단용 overlap 기준

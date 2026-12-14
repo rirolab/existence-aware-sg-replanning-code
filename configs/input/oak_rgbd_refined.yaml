@@ -1,0 +1,43 @@
+/oak:
+  ros__parameters:
+    camera:
+      i_pipeline_type: RGBD
+      i_nn_type: none
+      i_enable_imu: false
+      # Match the OAK-D Pro W setup used by the bag-recording pipeline.
+      i_enable_ir: true
+      i_laser_dot_brightness: 200
+      i_floodlight_brightness: 0
+    rgb:
+      i_publish_topic: true
+      i_width: 1280
+      i_height: 720
+      i_fps: 30.0
+      i_resolution: '720P'
+    stereo:
+      i_publish_topic: true
+      i_align_depth: true
+      i_board_socket_id: 0
+      i_width: 1280
+      i_height: 720
+      i_fps: 30.0
+      # Preserve metric accuracy and reject occlusion mismatch on device.
+      i_subpixel: true
+      i_lr_check: true
+      # Keep the proven recording pipeline free of extra device post-processing.
+      # Robust sampling and temporal confirmation run in the host mapper instead.
+      i_left_rect_publish_topic: true
+      i_right_rect_publish_topic: true
+      i_publish_synced_rect_pair: false
+    left:
+      i_publish_topic: false
+      i_width: 1280
+      i_height: 720
+      i_fps: 30.0
+      i_resolution: '720P'
+    right:
+      i_publish_topic: false
+      i_width: 1280
+      i_height: 720
+      i_fps: 30.0
+      i_resolution: '720P'

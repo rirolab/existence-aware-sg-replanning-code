@@ -1,0 +1,45 @@
+# Python build and test artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Runtime artifacts and locally generated visualizations
+outputs/
+pvsg_debug_runs/
+*.log
+*.sock
+
+# Large or machine-specific inputs. Keep these outside this repository.
+data/
+datasets/
+bags/
+rosbags/
+model_weights/
+model_weights_local/
+weights/
+checkpoints/
+*.bag
+*.db3
+*.mcap
+
+# Private runtime overrides
+configs/runtime/*.local.env
+.env
+.env.*
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+
+# Project asset bindings can be symlinks, not directories. Match both forms.
+/datasets
+/model_weights
+/vendor
+/backups
+/runtime/envs
+/runtime/cache

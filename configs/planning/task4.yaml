@@ -1,0 +1,29 @@
+task_planner:
+  scene_id: task4
+
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+
+  # Static placement affordances. Current ON/IN facts always come from PVSG.
+  receptacle_capabilities:
+    countertop: [on]
+    big wooden shelf: [in]
+    silver sink: [in]
+    rattan basket: [in]
+    blue bowl: [in]
+
+  # Deterministic master goals. Missing objects suspend rather than erase goals.
+  goals:
+    - object: orange carrot
+      relation: in
+      target: rattan basket
+    - object: yellow potato
+      relation: in
+      target: rattan basket
+    - object: blue bowl
+      relation: in
+      target: silver sink
+    - object: pink cup
+      relation: in
+      target: silver sink

@@ -1,0 +1,27 @@
+# 기존 StaticHeadCalibrator의 depth seed + RGB Canny edge 실루엣 보정입니다.
+robot_head_exclusion:
+  enabled: true
+  warmup_frames: 3                 # 초기 세 프레임에서 공통인 헤드 실루엣만 잠금
+  max_attempt_frames: 12           # 성공 후보 세 장을 모을 때까지 재시도, 실패하면 mapping 차단
+  consensus_ratio: 0.60
+  search_roi: [0.20, 0.72, 0.80, 1.00]  # 카메라 하단의 헤드 예상 영역
+  strong_depth_range_m: [0.45, 0.65]    # 헤드 중심에 해당하는 가까운 깊이
+  grow_depth_range_m: [0.45, 0.89]      # 끊긴 헤드 표면을 연결할 수 있는 깊이 범위
+  min_component_pixels: 100
+  min_strong_pixels: 50
+  min_strong_ratio: 0.40
+  component_left_join_gap_ratio: 0.06
+  component_right_join_gap_ratio: 0.18
+  rgb_expand_enabled: true
+  rgb_min_brightness: 160
+  rgb_max_chroma: 60
+  rgb_expand_margin_ratio: 0.25
+  rgb_left_expand_margin_ratio: 0.08
+  rgb_expand_top_margin_ratio: 0.50
+  rgb_canny_low: 45
+  rgb_canny_high: 120
+  rgb_x_percentiles: [4.0, 99.0]
+  rgb_min_pixels: 200
+  dilation_px: 5                   # 경계 깊이 누수를 막는 작은 여유
+  exclude_rgb_below_head: true     # 헤드 윗경계 아래는 detector·MASA·SAM 입력에서 제외
+  rgb_boundary_margin_px: 0

@@ -1,0 +1,28 @@
+{
+  "model": "object_depth_gaussian_uniform_v1",
+  "fit_status": "provisional_not_fitted",
+  "notes": "Hand-set experimental defaults. Fit object-level frame medians from unchanged data later; these are not fitted voxel parameters. Variances are in m^2. Overrides accept object IDs or labels, with object IDs taking priority. Deletion threshold and observation gates are also provisional and may be retuned after data fitting and validation.",
+  "parameters": {
+    "zero_point_m": 0.0,
+    "observation_variance_m2": 0.0009,
+    "zero_point_variance_m2": 0.0001
+  },
+  "object_parameters": {},
+  "removed_support_m": [
+    -2.5,
+    0.071
+  ],
+  "sensor_depth_range_m": [
+    0.5,
+    3.0
+  ],
+  "occlusion_threshold_m": 0.071,
+  "minimum_coverage": 0.1,
+  "minimum_valid_pixels": 1,
+  "contamination_epsilon": 0.01,
+  "maximum_change_evidence_nats": 2.0,
+  "deletion_log_odds": -2.2,
+  "maximum_occluded_fraction": 0.2,
+  "minimum_visible_fraction": 0.5,
+  "defer_reassociation_absence_evidence": true
+}

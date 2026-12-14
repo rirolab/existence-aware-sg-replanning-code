@@ -1,0 +1,74 @@
+task_planner:
+  scene_id: task2
+
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+
+  receptacle_capabilities:
+    compact refrigerator: [on, in]
+    big wooden shelf: [in]
+    black tabletop gas stove: [on]
+    countertop: [on]
+    big aluminum pot: [in]
+    green bowl: [in]
+
+  openable_receptacles:
+    - compact refrigerator
+
+  goals:
+    - object: big aluminum pot
+      relation: on
+      target: black tabletop gas stove
+    - object: yellow potato
+      relation: in
+      target: big aluminum pot
+    - object: tomato with stem
+      relation: in
+      target: big aluminum pot
+    - object: purple onion
+      relation: in
+      target: big aluminum pot
+    - object: green bowl
+      relation: on
+      target: countertop
+    - object: small glass salt shaker
+      relation: on
+      target: countertop
+
+  state_goals:
+    - object: compact refrigerator
+      state: closed
+
+  # Planning-only inventory used while the closed refrigerator hides contents.
+  # A real active node with the same label always replaces its assumed ID.
+  initial_hidden_objects:
+    - object_id: assumed_yellow_potato_1
+      label: yellow potato
+      relation: in
+      target: compact refrigerator
+    - object_id: assumed_tomato_1
+      label: tomato with stem
+      relation: in
+      target: compact refrigerator
+    - object_id: assumed_purple_onion_1
+      label: purple onion
+      relation: in
+      target: compact refrigerator
+
+  # Operator-defined baseline order for the task2 demonstration.
+  initial_plan:
+    - {action: pick-up, object: big aluminum pot}
+    - {action: place-on, object: big aluminum pot, target: black tabletop gas stove}
+    - {action: open, object: compact refrigerator}
+    - {action: pick-up, object: yellow potato}
+    - {action: place-in, object: yellow potato, target: big aluminum pot}
+    - {action: pick-up, object: tomato with stem}
+    - {action: place-in, object: tomato with stem, target: big aluminum pot}
+    - {action: pick-up, object: purple onion}
+    - {action: place-in, object: purple onion, target: big aluminum pot}
+    - {action: pick-up, object: green bowl}
+    - {action: place-on, object: green bowl, target: countertop}
+    - {action: pick-up, object: small glass salt shaker}
+    - {action: place-on, object: small glass salt shaker, target: countertop}
+    - {action: close, object: compact refrigerator}

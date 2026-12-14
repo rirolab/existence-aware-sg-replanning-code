@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "scene_id": "eval2_t09",
+  "default_submap_voxel_size_m": 0.02,
+  "structures": [
+    {
+      "object_id": "countertop_1",
+      "label": "countertop",
+      "role": "structural"
+    },
+    {
+      "object_id": "black_shelf_1",
+      "label": "black shelf",
+      "role": "structural"
+    },
+    {
+      "object_id": "silver_sink_1",
+      "label": "silver sink",
+      "role": "structural"
+    },
+    {
+      "object_id": "black_tabletop_gas_stove_1",
+      "label": "black tabletop gas stove",
+      "role": "structural"
+    },
+    {
+      "object_id": "compact_refrigerator_1",
+      "label": "compact refrigerator",
+      "role": "stateful_structural",
+      "countertop_xy_overhang_m": 0.15
+    }
+  ],
+  "movable_classes": [
+    {
+      "label": "big aluminum pot",
+      "receptacle_role": "container"
+    },
+    {
+      "label": "tomato with stem"
+    },
+    {
+      "label": "whole purple onion"
+    },
+    {
+      "label": "pink bowl"
+    },
+    {
+      "label": "yellow potato"
+    },
+    {
+      "label": "green cup"
+    }
+  ],
+  "detector_only_classes": [
+    "compact refrigerator"
+  ],
+  "receptacle_capabilities": {
+    "countertop": [
+      "on"
+    ],
+    "compact refrigerator": [
+      "in"
+    ],
+    "black shelf": [
+      "on"
+    ],
+    "black tabletop gas stove": [
+      "on"
+    ],
+    "big aluminum pot": [
+      "in"
+    ],
+    "silver sink": [
+      "in"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVSG · Scene Graph</title><link rel="stylesheet" href="/scene_graph.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">P</span><span>PVSG<small>PERCEPTION → SCENE GRAPH</small></span></a>
+  <div class="top-actions"><span id="connection" class="pill muted">Awaiting Observation</span><button id="fullscreen" class="quiet">Fullscreen</button></div></header>
+<main>
+  <section class="mission"><h1>Object-Existence Scene Graph</h1>
+    <div class="mission-bottom">
+    <details class="vocabulary"><summary>Detection Prompts <span id="vocabulary-count">—</span></summary><div id="vocabulary-list">Awaiting Perception</div></details></div></section>
+  <details id="startup-calibration" class="startup-calibration" aria-live="polite">
+    <summary id="startup-calibration-summary">구조물 확인 대기 · 물체 확인 대기 → 준비 대기</summary>
+    <p id="startup-calibration-reason"></p>
+    <ul id="startup-calibration-objects"></ul>
+  </details>
+  <div class="workspace">
+    <section class="panel vision"><div class="panel-head"><div><span class="step">01</span><h2>RGB Image</h2></div><div class="overlay-toggles"><label class="toggle"><input id="overlay" type="checkbox"> Voxels</label><label class="toggle" title="현재 RGB 프레임의 검출·추적 박스입니다. 장면 그래프 노드와 1:1 대응하지 않을 수 있습니다."><input id="bbox-2d-overlay" type="checkbox"> 2D BBox</label><label class="toggle"><input id="bbox-overlay" type="checkbox"> 3D BBox</label></div></div>
+      <div class="camera-stage"><img id="rgb" alt="Live RGB image" hidden><canvas id="overlay-canvas" aria-label="Synchronized voxel, 2D detection box and 3D bounding box overlays"></canvas><div id="camera-empty" class="empty camera-empty">Awaiting RGB Image</div></div>
+      <div class="camera-caption"><span id="camera-state">RGB-D INPUT</span><span id="frame-label">FRAME —</span></div>
+      <div class="scene-changes"><div class="eyebrow">Scene Changes</div><ul id="scene-changes"><li class="placeholder">No Changes</li></ul><div id="detection-monitor" class="detection-monitor" hidden><div class="detection-head"><span class="eyebrow">Detection Monitor</span><span id="detection-thresholds" class="meta">DINO ≥ — · Register ≥ —</span></div><label class="detection-slider">Preview cutoff ≥ <input id="detection-preview-cutoff" type="range" min="0.05" max="0.95" step="0.01" disabled><output id="detection-preview-value">—</output></label><ul id="detection-list"><li class="placeholder">No Detections</li></ul></div></div>
+    </section>
+    <section class="panel graph-panel"><div class="panel-head"><div><span class="step">02</span><h2>Scene Graph</h2></div><div class="overlay-toggles"><label class="toggle"><input id="existence-belief" type="checkbox"> Existence Belief</label><span id="graph-count" class="meta">0 objects</span></div></div>
+      <div class="graph-stage"><svg id="graph" viewBox="0 0 560 600" role="group" aria-label="Observed objects and spatial relations"></svg><p id="graph-empty" class="empty">Awaiting Scene Graph</p></div>
+      <div id="recent-inactive" class="recent-inactive" hidden><div class="eyebrow">Recently Inactive · 30s</div><ul id="inactive-beliefs"></ul></div>
+      <div class="legend"><span><i class="dot teal"></i>Objects</span><span><i class="dot slate"></i>Structures</span><span><i class="dot amber"></i>Updated</span><span title="Edges run from parent to child. Read relations as child on/in parent.">Parent → Child · child on/in parent</span></div>
+    </section>
+  </div>
+  <p id="request-error" role="alert"></p>
+</main><script type="module" src="/scene_graph.js"></script>
+</body></html>

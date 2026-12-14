@@ -1,0 +1,8 @@
+# MobileSAM 검출 mask는 그대로 추적·존재확률에 사용한다.
+# 아래 값은 복셀·3D 위치에만 쓸 한 깊이층을 고르는 센서 노이즈 모델이다.
+instance_depth_component:
+  enabled: true
+  minimum_band_m: 0.06          # 가까운 표면의 최소 깊이 허용폭
+  maximum_band_m: 0.25          # 서로 다른 배경/로봇 깊이층을 합치지 않는 상한
+  mad_scale: 4.0                # mask 내부 깊이 흔들림으로 허용폭을 연속 계산
+  minimum_component_pixels: 30  # 고립된 stereo 점 무시

@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "scene_id": "eval2_t08",
+  "default_submap_voxel_size_m": 0.02,
+  "structures": [
+    {
+      "object_id": "countertop_1",
+      "label": "countertop",
+      "role": "structural"
+    },
+    {
+      "object_id": "black_shelf_1",
+      "label": "black shelf",
+      "role": "structural"
+    },
+    {
+      "object_id": "silver_sink_1",
+      "label": "silver sink",
+      "role": "structural"
+    },
+    {
+      "object_id": "compact_refrigerator_1",
+      "label": "compact refrigerator",
+      "role": "stateful_structural",
+      "countertop_xy_overhang_m": 0.15
+    }
+  ],
+  "movable_classes": [
+    {
+      "label": "red cutting board",
+      "receptacle_role": "support"
+    },
+    {
+      "label": "pink plate"
+    },
+    {
+      "label": "whole purple onion"
+    },
+    {
+      "label": "tomato with stem"
+    },
+    {
+      "label": "blue bowl"
+    },
+    {
+      "label": "orange carrot"
+    },
+    {
+      "label": "yellow potato"
+    }
+  ],
+  "detector_only_classes": [
+    "compact refrigerator"
+  ],
+  "receptacle_capabilities": {
+    "countertop": [
+      "on"
+    ],
+    "black shelf": [
+      "on"
+    ],
+    "compact refrigerator": [
+      "in"
+    ],
+    "silver sink": [
+      "in"
+    ],
+    "red cutting board": [
+      "on"
+    ]
+  }
+}

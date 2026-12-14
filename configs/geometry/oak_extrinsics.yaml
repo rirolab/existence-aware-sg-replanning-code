@@ -1,0 +1,15 @@
+camera_model: OAK-D Pro W
+calibration_source: fixed_mount_reuse_2026-08-08
+transforms:
+  base_link_to_oak_rgb_camera_frame:
+    parent_frame: base_link
+    child_frame: oak_rgb_camera_frame
+    translation_m:
+      - 0.05699202454400099
+      - -0.018993097269529094
+      - 1.7038091059280354
+    quaternion_xyzw:
+      - 0.011797496987310183
+      - 0.3971092510212348
+      - -0.007463141637849136
+      - 0.9176651695117788

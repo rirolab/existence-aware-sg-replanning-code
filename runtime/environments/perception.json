@@ -1,0 +1,6 @@
+{
+  "python": "3.9.18",
+  "environment": "perception",
+  "interpreter": "runtime/envs/perception/bin/python",
+  "note": "Installed-version snapshot; native CUDA/ROS and vendor extension build steps remain platform dependent."
+}

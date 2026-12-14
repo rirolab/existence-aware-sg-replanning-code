@@ -1,0 +1,32 @@
+task_planner:
+  scene_id: eval2_t02
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+  receptacle_capabilities:
+    countertop:
+    - 'on'
+    black shelf:
+    - 'on'
+    silver sink:
+    - in
+    red cutting board:
+    - 'on'
+  openable_receptacles: []
+  initial_hidden_objects: []
+  goals:
+  - object: pink cup
+    relation: in
+    target: silver sink
+  - object: blue cloth
+    relation: 'on'
+    target: black shelf
+  - object: banana
+    relation: 'on'
+    target: red cutting board
+  - object: green apple
+    relation: 'on'
+    target: red cutting board
+  goal_order: listed
+  action_mode: pick_place
+  goal_matching: instance

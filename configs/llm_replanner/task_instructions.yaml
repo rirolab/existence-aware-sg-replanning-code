@@ -1,0 +1,74 @@
+# Natural-language task instructions for the LLM replanner (confirmed 2026-11-17).
+# The LLM sees only `instruction`; goals and their order are checked from `planning_config`.
+# Objects hidden in the closed refrigerator are named by category with "etc." so the LLM
+# has to infer where they are. `hidden_in_fridge` lists them for reference (never sent to the LLM).
+
+T01:
+  planning_config: configs/planning/eval2_t01.yaml
+  instruction: >-
+    Put the green apple and the banana on the white square tray. Then put the pink cloth on the
+    countertop and the blue cup on the pink cloth.
+  hidden_in_fridge: []
+T02:
+  planning_config: configs/planning/eval2_t02.yaml
+  instruction: >-
+    Put the pink cup in the silver sink. Then put the blue cloth on the black shelf. Then put the
+    banana and the green apple on the red cutting board.
+  hidden_in_fridge: []
+T03:
+  planning_config: configs/planning/eval2_t03.yaml
+  instruction: >-
+    Put the pink cup on the olive green coaster card. Then put the red coaster card on the
+    countertop and the dark green cup on it. Then put the white coaster card on the countertop and
+    the light blue cup on it.
+  hidden_in_fridge: []
+T04:
+  planning_config: configs/planning/eval2_t04.yaml
+  instruction: >-
+    Put the purple fork on the pink coaster card. Then put the white coaster card on the countertop
+    and the orange spoon on it. Then put the olive green coaster card on the countertop and the
+    green knife on it.
+  hidden_in_fridge: []
+T05:
+  planning_config: configs/planning/eval2_t05.yaml
+  instruction: >-
+    Put the pink cup on the olive green coaster card. Then put the blue coaster card on the
+    countertop and the purple spoon on it. Then put the red coaster card on the countertop and the
+    dark green cup on it.
+  hidden_in_fridge: []
+T06:
+  planning_config: configs/planning/eval2_t06.yaml
+  instruction: >-
+    Store the tomato with stem, the whole purple onion, the yellow potato and the orange carrot in
+    the compact refrigerator. The compact refrigerator must be closed at the end.
+  hidden_in_fridge: []
+T07:
+  planning_config: configs/planning/eval2_t07.yaml
+  instruction: >-
+    Put all fruits (green apple, banana, etc.) on the white square tray. Then put the orange plate
+    on the countertop. Then put the pink cloth on the countertop and the blue cup on the pink cloth.
+    Then put the purple bowl on the black shelf. The compact refrigerator must be closed at the end.
+  hidden_in_fridge: [green apple, banana]
+T08:
+  planning_config: configs/planning/eval2_t08.yaml
+  instruction: >-
+    Put the pink plate and the blue bowl in the silver sink. Then store the whole purple onion and
+    the tomato with stem in the compact refrigerator. Then put the other vegetables (orange carrot,
+    yellow potato, etc.) on the red cutting board. The compact refrigerator must be closed at the end.
+  hidden_in_fridge: [orange carrot, yellow potato]
+T09:
+  planning_config: configs/planning/eval2_t09.yaml
+  instruction: >-
+    Put the big aluminum pot on the black tabletop gas stove. Then put the soup vegetables (tomato
+    with stem, whole purple onion, yellow potato, etc.) in the big aluminum pot. Then put the pink
+    bowl and the green cup on the countertop. The compact refrigerator must be closed at the end.
+  hidden_in_fridge: [tomato with stem, whole purple onion]
+T10:
+  planning_config: configs/planning/eval2_t10.yaml
+  instruction: >-
+    Put the big aluminum pot on the black tabletop gas stove. Then put the vegetables (orange
+    carrot, yellow potato, etc.) in the big aluminum pot. Then put the fruit (green apple, etc.) on
+    the white square tray. Then put the blue cloth on the countertop and the pink cup on the blue
+    cloth. Then put the purple bowl on the countertop. The compact refrigerator must be closed at
+    the end.
+  hidden_in_fridge: [green apple, orange carrot, yellow potato]

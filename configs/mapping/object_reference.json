@@ -1,0 +1,7 @@
+{
+  "binding_max_distance_m": 0.1,
+  "anchor_stable_frames": 3,
+  "anchor_maximum_step_m": 0.01,
+  "anchor_minimum_mask_ratio": 0.8,
+  "anchor_maximum_missed_frames": 1
+}

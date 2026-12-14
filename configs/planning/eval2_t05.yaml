@@ -1,0 +1,44 @@
+task_planner:
+  scene_id: eval2_t05
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+  receptacle_capabilities:
+    countertop:
+    - 'on'
+    black shelf:
+    - 'on'
+    wood board shelf:
+    - 'on'
+    olive green coaster card:
+    - 'on'
+    blue coaster card:
+    - 'on'
+    red coaster card:
+    - 'on'
+  openable_receptacles: []
+  initial_hidden_objects: []
+  goals:
+  - object: pink cup
+    relation: 'on'
+    target: olive green coaster card
+  - object: blue coaster card
+    relation: 'on'
+    target: countertop
+  - object: purple spoon
+    relation: 'on'
+    target: blue coaster card
+  - object: red coaster card
+    relation: 'on'
+    target: countertop
+  - object: dark green cup
+    relation: 'on'
+    target: red coaster card
+  goal_order: listed
+  action_mode: pick_place
+  goal_matching: instance
+  initially_absent_objects:
+  - blue coaster card
+  - dark green cup
+  - purple spoon
+  - red coaster card

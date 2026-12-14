@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "scene_id": "eval2_t04",
+  "default_submap_voxel_size_m": 0.02,
+  "structures": [
+    {
+      "object_id": "countertop_1",
+      "label": "countertop",
+      "role": "structural"
+    },
+    {
+      "object_id": "black_shelf_1",
+      "label": "black shelf",
+      "role": "structural"
+    },
+    {
+      "object_id": "wood_board_shelf_1",
+      "label": "wood board shelf",
+      "role": "structural"
+    }
+  ],
+  "movable_classes": [
+    {
+      "label": "pink coaster card",
+      "receptacle_role": "support"
+    },
+    {
+      "label": "white coaster card",
+      "receptacle_role": "support"
+    },
+    {
+      "label": "purple fork"
+    },
+    {
+      "label": "orange spoon"
+    },
+    {
+      "label": "olive green coaster card",
+      "receptacle_role": "support"
+    },
+    {
+      "label": "green knife"
+    }
+  ],
+  "detector_only_classes": [
+    "black shelf",
+    "wood board shelf"
+  ],
+  "receptacle_capabilities": {
+    "countertop": [
+      "on"
+    ],
+    "black shelf": [
+      "on"
+    ],
+    "wood board shelf": [
+      "on"
+    ],
+    "pink coaster card": [
+      "on"
+    ],
+    "white coaster card": [
+      "on"
+    ],
+    "olive green coaster card": [
+      "on"
+    ]
+  }
+}

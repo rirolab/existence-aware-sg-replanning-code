@@ -1,0 +1,54 @@
+task_planner:
+  scene_id: eval2_t09
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+  receptacle_capabilities:
+    countertop:
+    - 'on'
+    compact refrigerator:
+    - in
+    black shelf:
+    - 'on'
+    black tabletop gas stove:
+    - 'on'
+    big aluminum pot:
+    - in
+    silver sink:
+    - in
+  openable_receptacles:
+  - compact refrigerator
+  initial_hidden_objects:
+  - object_id: assumed_hidden_2
+    label: tomato with stem
+    relation: in
+    target: compact refrigerator
+  - object_id: assumed_hidden_3
+    label: whole purple onion
+    relation: in
+    target: compact refrigerator
+  goals:
+  - object: big aluminum pot
+    relation: 'on'
+    target: black tabletop gas stove
+  - object: tomato with stem
+    relation: in
+    target: big aluminum pot
+  - object: whole purple onion
+    relation: in
+    target: big aluminum pot
+  - object: yellow potato
+    relation: in
+    target: big aluminum pot
+  - object: pink bowl
+    relation: 'on'
+    target: countertop
+  - object: green cup
+    relation: 'on'
+    target: countertop
+  goal_order: listed
+  action_mode: pick_place
+  goal_matching: instance
+  state_goals:
+  - object: compact refrigerator
+    state: closed

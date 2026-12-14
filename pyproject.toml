@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "existence-aware-sg-replanning"
+version = "0.1.0"
+description = "Scene graph-based environment change recognition and self-consistent task replanning"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+perception = [
+  "opencv-python>=4.8",
+  "Pillow>=9.0",
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "timm>=1.0.28",
+  "PyYAML>=6.0",
+  "ultralytics>=8.0",
+]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"probabilistic_voxel_sg.perception.detection" = ["config.yaml"]
+"probabilistic_voxel_sg.task_planner" = ["domains/*.pddl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

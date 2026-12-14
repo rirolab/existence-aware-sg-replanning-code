@@ -1,0 +1,4 @@
+# DINOv3 외형 비교에서 mask 주변에 함께 남길 RGB 여백 비율입니다.
+# feature 평균은 항상 mask 내부에서만 계산하므로, 이 값은 자연스러운 문맥만 제공합니다.
+dinov3_appearance:
+  context_fraction: 0.25

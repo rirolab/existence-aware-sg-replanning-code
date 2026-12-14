@@ -1,0 +1,71 @@
+schema_version: 1
+
+# 새 검출을 후보로 만들고 실제 객체 ID로 승격하는 공통 정책입니다.
+registration:
+  # 새 후보가 처음 생길 때의 존재확률입니다. 0.50은 "아직 모른다"는 뜻입니다.
+  initial_existence_probability: 0.50
+  # 후보의 존재확률이 이 값 이상이면 내부 객체 ID를 발급합니다.
+  # 초기화 이후 Ours는 후보 RGB-D 두 관측의 submap/anchor까지 준비돼야 graph에 공개합니다.
+  active_existence_probability: 0.85
+  # 후보의 존재확률이 이 값 아래면 오검출로 보고 후보를 버립니다.
+  candidate_rejection_probability: 0.20
+  # GroundingDINO 박스 중 새 후보 ID를 만들 수 있는 최소 검출 점수입니다.
+  minimum_new_object_score: 0.45
+  # 후보 허용 점수와 별개인 존재증거의 중립점입니다.
+  # 점수 0.45 검출도 양의 증거를 누적하되, 0.45 미만은 새 후보로 받지 않습니다.
+  existence_evidence_neutral_score: 0.30
+  # 한 번의 검출이 존재확률에 더할 수 있는 최대 log-odds 증거입니다.
+  maximum_observation_log_likelihood_ratio: 1.00
+  # 후보가 관측되지 않은 한 처리 주기마다 존재확률에서 빼는 log-odds 증거입니다.
+  missed_observation_log_likelihood_ratio: -0.35
+  # 수치가 과도하게 확신으로 굳지 않도록 log-odds의 절댓값을 제한합니다.
+  maximum_absolute_log_odds: 4.00
+  # 신규 등록 후보에만 적용합니다. 등록된 물체 삭제나 복구 후보에는 쓰지 않습니다.
+  # 처리 속도와 무관하게 연속 3회 미매칭일 때 만료합니다. 매칭되면 횟수를 초기화합니다.
+  maximum_consecutive_candidate_misses: 3
+  # 위 프레임 기준이 없는 구형 설정에만 쓰는 시간 기준입니다.
+  maximum_unseen_time_s: 0.75
+  # 재연결·삭제 후 복구 후보는 처리된 프레임에서 연속 매칭 실패 시 제거합니다.
+  # 관측이 계속 이어지면 처리 시간과 관계없이 증거를 누적합니다.
+  maximum_consecutive_recovery_misses: 3
+  candidate_miss_grace_frames: 1     # 등록 전 후보가 1프레임 검출이 빠져도 벌점 없음 (약하지만 실제인 물체)
+
+  # 아래 연결 규칙은 아직 후보끼리만 사용합니다. 등록된 객체의 ID 변경 관측은
+  # 위치·복셀을 즉시 갱신하지 않고 재연결 후보로 기록합니다.
+  # 3D 위치가 이 표준편차 안에서 가까울수록 후보 연결 점수를 높입니다.
+  position_similarity_std_m: 0.10
+  # DINOv3 외형 유사도가 이 값보다 낮으면 후보끼리 다른 객체로 판단합니다.
+  minimum_appearance_similarity: 0.45
+  # 2D 박스·외형·위치 점수를 합친 연결 점수의 최소값입니다.
+  minimum_association_score: 0.40
+  # tracker ID가 바뀌어도 2D 박스가 이만큼 겹치면 같은 객체 연결을 우선합니다.
+  minimum_2d_reassociation_overlap: 0.50
+  # live에서는 깊이가 불안정하므로 3D 위치를 ID 연결 증거로 쓰지 않습니다.
+  position_weight: 0.00
+  # 2D 박스 겹침이 ID 연결 점수에 차지하는 비중입니다.
+  bbox_overlap_weight: 0.20
+  # DINOv3 외형 유사도가 ID 연결 점수에 차지하는 비중입니다.
+  appearance_weight: 0.30
+
+  # 새 깊이 위치를 기존 위치에 섞는 비율입니다.
+  position_update_rate: 0.35
+  # 새 2D 박스를 기존 박스에 섞는 비율입니다.
+  bbox_update_rate: 0.35
+  # 새 DINOv3 외형을 기존 외형 prototype에 섞는 비율입니다.
+  prototype_update_rate: 0.20
+  # 깊이 안정성의 시작 확률입니다. 0.50은 아직 깊이를 믿거나 버리지 않는 상태입니다.
+  initial_depth_stability_probability: 0.50
+  # true이면 존재확률뿐 아니라 안정적인 깊이도 있어야 실제 객체로 등록합니다.
+  require_depth_for_registration: true
+  # 깊이 안정확률이 이 값 이상이어야 실제 객체 ID를 발급합니다.
+  depth_stability_probability: 0.70
+  # 이전 깊이와의 차이가 이 값보다 클수록 깊이 안정확률을 더 낮춥니다.
+  depth_stability_scale_m: 0.03
+  # 한 번의 깊이 관측이 깊이 안정확률에 더할 수 있는 최대 log-odds 증거입니다.
+  maximum_depth_observation_log_likelihood_ratio: 1.00
+
+  # MASA ID가 바뀐 새 관측이 기존 객체와 같다고 보는 DINOv3 cosine 유사도의
+  # 중립점과 전이 폭입니다. 새 위치로 이동하면 옛 2D box와 겹치지 않아도,
+  # 높은 외형 유사도는 독립적인 양의 재연결 증거로 누적됩니다.
+  reassociation_dino_similarity_center: 0.55
+  reassociation_dino_similarity_transition: 0.10

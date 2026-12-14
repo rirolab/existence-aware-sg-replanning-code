@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "scene_id": "eval2_t01",
+  "default_submap_voxel_size_m": 0.02,
+  "structures": [
+    {
+      "object_id": "countertop_1",
+      "label": "countertop",
+      "role": "structural"
+    },
+    {
+      "object_id": "black_shelf_1",
+      "label": "black shelf",
+      "role": "structural"
+    },
+    {
+      "object_id": "silver_sink_1",
+      "label": "silver sink",
+      "role": "structural"
+    }
+  ],
+  "movable_classes": [
+    {
+      "label": "white square tray",
+      "receptacle_role": "support",
+      "submap_voxel_size_m": 0.01
+    },
+    {
+      "label": "banana"
+    },
+    {
+      "label": "blue cup"
+    },
+    {
+      "label": "green apple"
+    },
+    {
+      "label": "pink cloth",
+      "receptacle_role": "support"
+    }
+  ],
+  "detector_only_classes": [
+    "compact refrigerator"
+  ],
+  "receptacle_capabilities": {
+    "countertop": [
+      "on"
+    ],
+    "black shelf": [
+      "on"
+    ],
+    "white square tray": [
+      "on"
+    ],
+    "pink cloth": [
+      "on"
+    ],
+    "silver sink": [
+      "in"
+    ]
+  }
+}

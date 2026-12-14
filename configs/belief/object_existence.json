@@ -1,0 +1,29 @@
+{
+  "model": "depth_gaussian_common_uniform_v1",
+  "parameters": {
+    "depth": {
+      "mu": -2.0723114359564114e-05,
+      "variance": 4.618719570737081e-06,
+      "sd": 0.0021491206505771334,
+      "N": 193,
+      "ddof": 0
+    }
+  },
+  "removed_support": {
+    "depth": [
+      -2.5,
+      0.071
+    ]
+  },
+  "policy": {
+    "initial_log_odds": 4.0,
+    "maximum_absolute_log_odds": 4.0,
+    "deletion_log_odds": -3.0,
+    "minimum_combined_evidence_nats": -2.0,
+    "floor_enabled": false,
+    "time_discount": false
+  },
+  "fit_formula": "mu=sum(x)/N; variance=sum((x-mu)^2)/N; pooled normal frame residuals, frame-weighted",
+  "parameter_source": "pooled_training_mle",
+  "object_calibration": false
+}

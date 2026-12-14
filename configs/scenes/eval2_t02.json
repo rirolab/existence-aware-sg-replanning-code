@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "scene_id": "eval2_t02",
+  "default_submap_voxel_size_m": 0.02,
+  "structures": [
+    {
+      "object_id": "countertop_1",
+      "label": "countertop",
+      "role": "structural"
+    },
+    {
+      "object_id": "black_shelf_1",
+      "label": "black shelf",
+      "role": "structural"
+    },
+    {
+      "object_id": "silver_sink_1",
+      "label": "silver sink",
+      "role": "structural"
+    }
+  ],
+  "movable_classes": [
+    {
+      "label": "red cutting board",
+      "receptacle_role": "support"
+    },
+    {
+      "label": "blue cloth"
+    },
+    {
+      "label": "pink cup"
+    },
+    {
+      "label": "banana"
+    },
+    {
+      "label": "green apple"
+    }
+  ],
+  "detector_only_classes": [
+    "compact refrigerator"
+  ],
+  "receptacle_capabilities": {
+    "countertop": [
+      "on"
+    ],
+    "black shelf": [
+      "on"
+    ],
+    "silver sink": [
+      "in"
+    ],
+    "red cutting board": [
+      "on"
+    ]
+  }
+}

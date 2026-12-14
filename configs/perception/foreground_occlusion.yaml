@@ -1,0 +1,13 @@
+# 동적 foreground(로봇 팔·사람)가 object 3-D 관측을 오염시키지 않도록 하는 연속 확률 설정.
+foreground_occlusion:
+  person_segmentation:
+    # 현재 BAG 검증에서는 사람 3-D bbox 외에 사용하지 않으므로 매 프레임 YOLO 호출을 생략한다.
+    # 사람이 물체를 가리는 실험에서는 true로 다시 켠다.
+    enabled: false
+    confidence: 0.25
+    image_size: 640
+    half: true
+    dilation_px: 8
+  # p(reliable observation) = (1 - p(foreground occlusion)) ^ exponent
+  # 2.0은 가림이 절반만 되어도 새 pose/voxel 관측을 강하게 낮춘다.
+  reliability_exponent: 2.0

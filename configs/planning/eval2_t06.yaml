@@ -1,0 +1,36 @@
+task_planner:
+  scene_id: eval2_t06
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+  receptacle_capabilities:
+    countertop:
+    - 'on'
+    black shelf:
+    - 'on'
+    compact refrigerator:
+    - in
+    silver sink:
+    - in
+  openable_receptacles:
+  - compact refrigerator
+  initial_hidden_objects: []
+  goals:
+  - object: tomato with stem
+    relation: in
+    target: compact refrigerator
+  - object: whole purple onion
+    relation: in
+    target: compact refrigerator
+  - object: yellow potato
+    relation: in
+    target: compact refrigerator
+  - object: orange carrot
+    relation: in
+    target: compact refrigerator
+  goal_order: listed
+  action_mode: pick_place
+  goal_matching: instance
+  state_goals:
+  - object: compact refrigerator
+    state: closed

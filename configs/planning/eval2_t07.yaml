@@ -1,0 +1,54 @@
+task_planner:
+  scene_id: eval2_t07
+  monitor:
+    confirmation_frames: 3
+    initial_state_requirement: all_goals_unsatisfied
+  receptacle_capabilities:
+    countertop:
+    - 'on'
+    compact refrigerator:
+    - in
+    black shelf:
+    - 'on'
+    silver sink:
+    - in
+    white square tray:
+    - 'on'
+    pink cloth:
+    - 'on'
+  openable_receptacles:
+  - compact refrigerator
+  initial_hidden_objects:
+  - object_id: assumed_hidden_2
+    label: green apple
+    relation: in
+    target: compact refrigerator
+  - object_id: assumed_hidden_3
+    label: banana
+    relation: in
+    target: compact refrigerator
+  goals:
+  - object: green apple
+    relation: 'on'
+    target: white square tray
+  - object: banana
+    relation: 'on'
+    target: white square tray
+  - object: orange plate
+    relation: 'on'
+    target: countertop
+  - object: pink cloth
+    relation: 'on'
+    target: countertop
+  - object: blue cup
+    relation: 'on'
+    target: pink cloth
+  - object: purple bowl
+    relation: 'on'
+    target: black shelf
+  goal_order: listed
+  action_mode: pick_place
+  goal_matching: instance
+  state_goals:
+  - object: compact refrigerator
+    state: closed

@@ -1,0 +1,40 @@
+# 기존 embodied_videoagent의 z-up AABB 기반 결정론적 ON/IN 설정.
+spatial_relations:
+  min_relation_confidence: 0.50
+  on_evidence_reliability: 0.95
+  in_evidence_reliability: 0.95
+
+  # ON: child bottom과 parent top의 gap을 Gaussian contact로 변환한다.
+  on_gap_sigma_above_m: 0.04
+  on_gap_sigma_penetration_m: 0.07
+
+  # IN: XY coverage와 volume containment에 bottom clearance를 약하게 반영한다.
+  in_bottom_clearance_fraction: 0.20
+  in_min_clearance_modifier: 0.80
+
+  relation_ambiguity_margin: 0.10
+  max_pair_center_distance_xy_m: 0.50
+  direct_parent_specificity_weight: 0.35
+  ancestor_suppression_min_xy_coverage: 0.65
+  countertop_fallback_only: true
+  countertop_label: countertop
+
+  # 데모 전용: 냉장고 상단 근처는 ON, 깊은 내부는 IN, 경계는 기존 점수.
+  refrigerator_height_rule_label: compact refrigerator
+  refrigerator_top_band_m: 0.04
+
+  # 로봇 접근용: 받침 높이 절반 기준 층(level 1=아래, 2=위)을 붙일 받침과 관계.
+  # 선반은 ON(층 위), 냉장고는 IN(안쪽 층)일 때만 붙인다.
+  two_level_labels:
+    big wooden shelf: ["on"]
+    black shelf: ["on"]
+    compact refrigerator: ["in"]
+
+# 일반 movable 물체의 관측 기반 월드 축 고정 AABB. Container/structure는 기존 보정 유지.
+object_boxes:
+  padding_m: 0.005
+  update_rate: 0.5
+  minimum_observation_points: 12
+  minimum_reliability: 0.5
+  maximum_occlusion: 0.35
+  shrink_confirmations: 2
